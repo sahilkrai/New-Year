@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy New Year 2027, Bubu ❤️</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Confetti / Hearts celebration layer -->
+    <div class="celebration-layer" id="celebrationLayer" aria-hidden="true"></div>
+
+    <!-- FULL-SCREEN HEART ANIMATION OVERLAY -->
+    <div class="love-heart-overlay" id="loveHeartOverlay" hidden aria-live="polite">
+      <div class="love-heart-stage" id="loveHeartStage"></div>
+    </div>
+
+    <!-- INTRO SCREEN: BOUQUET OF ROSES -->
+    <section class="rose-intro" id="roseIntro" aria-labelledby="roseIntroText">
+      <div class="rose-bouquet">
+        <img
+          src="rose-bouquet.jpg"
+          alt="A bouquet of fresh red and pink roses"
+          class="rose-bouquet-img"
+        />
+      </div>
+
+      <h1 id="roseIntroText" class="rose-title">A little surprise from your lover</h1>
+
+      <button type="button" id="enterCardBtn" class="btn-primary rose-btn">
+        Open Your Surprise 🌹
+      </button>
+    </section>
+
+    <main class="scrapbook-card" id="mainCard" hidden>
+      <!-- Corner washi tape decorations -->
+      <div class="washi-tape tape-left" aria-hidden="true"></div>
+      <div class="washi-tape tape-right" aria-hidden="true"></div>
+
+      <!-- Floating scrapbook stickers -->
+      <div class="decoration star-one" aria-hidden="true">✦</div>
+      <div class="decoration star-two" aria-hidden="true">✧</div>
+      <div class="decoration heart-sticker" aria-hidden="true">♡</div>
+
+      <!-- Top controls: step dots + motion toggle -->
+      <header class="card-header">
+        <nav class="step-nav" aria-label="Greeting card chapters">
+          <button type="button" class="step-dot is-active" data-step="0" aria-label="Welcome & Countdown" aria-current="step">1</button>
+          <button type="button" class="step-dot" data-step="1" aria-label="Interactive Questions">2</button>
+          <button type="button" class="step-dot" data-step="2" aria-label="2026 Recap">3</button>
+          <button type="button" class="step-dot" data-step="3" aria-label="Love Letter">4</button>
+          <button type="button" class="step-dot" data-step="4" aria-label="Final Surprise">5</button>
+        </nav>
+
+        <button type="button" id="motionToggleBtn" class="motion-toggle" title="Pause or play floating animations">
+          Pause animations
+        </button>
+      </header>
+
+      <!-- PAGE 1: WELCOME & COUNTDOWN -->
+      <section class="page-section is-active" id="page-0" aria-labelledby="welcomeHeading">
+        <p class="top-label">A LITTLE SOMETHING FOR YOU</p>
+
+        <!-- Cute kawaii Bear & Bunny SVG illustration -->
+        <div class="illustration" aria-hidden="true">
+          <svg class="kawaii-duo" viewBox="0 0 220 110" width="200" height="100" role="img">
+            <!-- Little Bear (Left) -->
+            <g class="kawaii-bear">
+              <circle cx="42" cy="30" r="13" fill="#f2cda8" stroke="#6d5243" stroke-width="2.5" />
+              <circle cx="82" cy="30" r="13" fill="#f2cda8" stroke="#6d5243" stroke-width="2.5" />
+              <circle cx="42" cy="30" r="6" fill="#f6a8b8" />
+              <circle cx="82" cy="30" r="6" fill="#f6a8b8" />
+              <ellipse cx="62" cy="58" rx="30" ry="27" fill="#f7dfc4" stroke="#6d5243" stroke-width="2.5" />
+              <circle cx="51" cy="54" r="3.2" fill="#4e382d" />
+              <circle cx="73" cy="54" r="3.2" fill="#4e382d" />
+              <ellipse cx="43" cy="62" rx="5" ry="3" fill="#f8a5b8" opacity="0.7" />
+              <ellipse cx="81" cy="62" rx="5" ry="3" fill="#f8a5b8" opacity="0.7" />
+              <ellipse cx="62" cy="60" rx="4" ry="2.8" fill="#6d5243" />
+              <path d="M58 64 Q62 68 66 64" fill="none" stroke="#6d5243" stroke-width="2" stroke-linecap="round" />
+            </g>
+
+            <!-- Floating Heart -->
+            <path class="center-heart" d="M110 48 C110 42 101 40 101 47 C101 53 110 59 110 59 C110 59 119 53 119 47 C119 40 110 42 110 48 Z" fill="#e87a90" />
+
+            <!-- Little Bunny (Right) -->
+            <g class="kawaii-bunny">
+              <ellipse cx="146" cy="24" rx="8" ry="20" transform="rotate(-10 146 24)" fill="#ffffff" stroke="#6d5243" stroke-width="2.5" />
+              <ellipse cx="170" cy="24" rx="8" ry="20" transform="rotate(10 170 24)" fill="#ffffff" stroke="#6d5243" stroke-width="2.5" />
+              <ellipse cx="146" cy="24" rx="4" ry="12" transform="rotate(-10 146 24)" fill="#f8b9c6" />
+              <ellipse cx="170" cy="24" rx="4" ry="12" transform="rotate(10 170 24)" fill="#f8b9c6" />
+              <ellipse cx="158" cy="58" rx="28" ry="26" fill="#ffffff" stroke="#6d5243" stroke-width="2.5" />
+              <circle cx="147" cy="55" r="3.2" fill="#4e382d" />
+              <circle cx="169" cy="55" r="3.2" fill="#4e382d" />
+              <ellipse cx="139" cy="62" rx="5" ry="3" fill="#f8a5b8" opacity="0.7" />
+              <ellipse cx="177" cy="62" rx="5" ry="3" fill="#f8a5b8" opacity="0.7" />
+              <path d="M154 62 Q158 66 162 62" fill="none" stroke="#6d5243" stroke-width="2" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <h1 id="welcomeHeading">Happy New Year, <span id="herName">Love of my life</span>!</h1>
+
+        <p class="subtitle">A new year, a new chapter, and another year of us.</p>
+
+        <div class="countdown-box">
+          <p class="countdown-title">COUNTING DOWN TO 2027</p>
+
+          <div class="countdown" id="countdown" role="timer" aria-live="off">
+            <div class="time-unit">
+              <span id="days">00</span>
+              <small>Days</small>
+            </div>
+            <div class="time-unit">
+              <span id="hours">00</span>
+              <small>Hours</small>
+            </div>
+            <div class="time-unit">
+              <span id="minutes">00</span>
+              <small>Minutes</small>
+            </div>
+            <div class="time-unit">
+              <span id="seconds">00</span>
+              <small>Seconds</small>
+            </div>
+          </div>
+        </div>
+
+        <p class="personal-message">
+          Made with love, just for
+          <span id="nickname">My Bubu</span> ❤️
+        </p>
+
+        <button type="button" id="surpriseBtn" class="btn-primary">Tap for a little surprise ♡</button>
+        <p id="surpriseMessage" class="feedback-text" aria-live="polite"></p>
+      </section>
+
+      <!-- PAGE 2: INTERACTIVE QUESTIONS -->
+      <section class="page-section" id="page-1" hidden aria-labelledby="questionTitle">
+        <div class="question-box">
+          <div class="question-decoration" aria-hidden="true">💗 ✨ 💗</div>
+          <p class="top-label" id="questionCounter">QUESTION 1 OF 4</p>
+          <h2 id="questionTitle">A little question for you...</h2>
+          <p id="questionText" class="question-prompt">Do you love spending time with me? 🥺</p>
+
+          <div class="answer-buttons" id="answerButtons">
+            <button type="button" id="yesBtn" class="btn-primary">YES! ❤️</button>
+            <button type="button" id="noBtn" class="btn-secondary">NO 🙈</button>
+          </div>
+
+          <p id="answerMessage" class="feedback-text" aria-live="polite"></p>
+
+          <button type="button" id="nextBtn" class="btn-mint" hidden>Next Question →</button>
+          <button type="button" id="toRecapBtn" class="btn-primary" hidden>See Our 2026 Recap 📸 →</button>
+        </div>
+      </section>
+
+      <!-- PAGE 3: OUR LITTLE 2026 RECAP (SCRAPBOOK MEMORIES) -->
+      <section class="page-section" id="page-2" hidden aria-labelledby="recapHeading">
+        <p class="top-label">OUR LITTLE 2026 RECAP</p>
+        <h2 id="recapHeading">Scrapbook of Us 📸</h2>
+        <p class="subtitle">A few of my favourite moments with you from this year.</p>
+
+        <div class="polaroid-grid">
+          <figure class="polaroid tilt-left">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo photo-cafe">
+              <img class="polaroid-img" src="photo1.jpg" alt="Our memory 1 from 2026" loading="lazy" />
+              <span class="photo-emoji" aria-hidden="true">📸</span>
+              <span class="photo-tag">2026</span>
+            </div>
+          </figure>
+
+          <figure class="polaroid tilt-right">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo photo-laughs">
+              <img class="polaroid-img" src="photo2.jpg" alt="Our memory 2 from 2026" loading="lazy" />
+              <span class="photo-emoji" aria-hidden="true">📸</span>
+              <span class="photo-tag">2026</span>
+            </div>
+          </figure>
+
+          <figure class="polaroid tilt-right">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo photo-walks">
+              <img class="polaroid-img" src="photo3.jpg" alt="Our memory 3 from 2026" loading="lazy" />
+              <span class="photo-emoji" aria-hidden="true">📸</span>
+              <span class="photo-tag">2026</span>
+            </div>
+          </figure>
+
+          <figure class="polaroid tilt-left">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo photo-smile">
+              <img class="polaroid-img" src="photo4.jpg" alt="Our memory 4 from 2026" loading="lazy" />
+              <span class="photo-emoji" aria-hidden="true">📸</span>
+              <span class="photo-tag">2026</span>
+            </div>
+          </figure>
+
+          <figure class="polaroid tilt-right">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo photo-cafe">
+              <img class="polaroid-img" src="photo5.jpg" alt="Our memory 5 from 2026" loading="lazy" />
+              <span class="photo-emoji" aria-hidden="true">📸</span>
+              <span class="photo-tag">2026</span>
+            </div>
+          </figure>
+
+          <figure class="polaroid tilt-left">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo photo-laughs">
+              <img class="polaroid-img" src="photo6.jpg" alt="Our memory 6 from 2026" loading="lazy" />
+              <span class="photo-emoji" aria-hidden="true">📸</span>
+              <span class="photo-tag">2026</span>
+            </div>
+          </figure>
+
+          <figure class="polaroid tilt-left">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo photo-walks">
+              <img class="polaroid-img" src="photo7.jpg" alt="Our memory 7 from 2026" loading="lazy" />
+              <span class="photo-emoji" aria-hidden="true">📸</span>
+              <span class="photo-tag">2026</span>
+            </div>
+          </figure>
+
+          <figure class="polaroid tilt-right">
+            <div class="polaroid-tape" aria-hidden="true"></div>
+            <div class="polaroid-photo photo-smile">
+              <img class="polaroid-img" src="photo8.jpg" alt="Our memory 8 from 2026" loading="lazy" />
+              <span class="photo-emoji" aria-hidden="true">📸</span>
+              <span class="photo-tag">2026</span>
+            </div>
+          </figure>
+        </div>
+
+        <button type="button" id="toLetterBtn" class="btn-primary">Open My Love Letter 💌 →</button>
+      </section>
+
+      <!-- PAGE 4: LOVE LETTER -->
+      <section class="page-section" id="page-3" hidden aria-labelledby="letterHeading">
+        <p class="top-label">FOR YOUR EYES ONLY</p>
+        <h2 id="letterHeading">A Letter for 2027 💌</h2>
+
+        <div class="envelope-stage">
+          <button type="button" id="envelopeBtn" class="envelope-card" aria-expanded="false" aria-controls="letterPaper">
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="wax-seal" aria-hidden="true">❤️</span>
+            <span class="envelope-label">Tap to open your letter</span>
+          </button>
+
+          <article class="letter-paper" id="letterPaper" hidden>
+            <p class="letter-greeting">Dear <span id="letterName">Bubu</span>,</p>
+            <p>
+              As 2026 wraps up and 2027 begins, I just wanted to pause and tell you how
+              grateful I am for every single laugh, every little text, and every moment
+              we shared this year.
+            </p>
+            <p>
+              You make ordinary days feel warm and bright, and you somehow make me
+              smile even on the busiest days. Here's to more adventures, more silly
+              jokes, more snacks, and another whole year of us.
+            </p>
+            <p class="letter-signoff">
+              Happy New Year 2027, my favourite person.<br />
+              <strong>Always yours ❤️</strong>
+            </p>
+
+            <button type="button" id="toFinalBtn" class="btn-primary">One Last Surprise ✨ →</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- PAGE 5: FINAL SURPRISE -->
+      <section class="page-section" id="page-4" hidden aria-labelledby="finalHeading">
+        <p class="top-label">FINAL SURPRISE</p>
+        <div class="final-badge" aria-hidden="true">🎆 🐻💗🐰 🎆</div>
+        <h2 id="finalHeading">2027 Promise Pass</h2>
+
+        <div class="coupon-card">
+          <p class="coupon-title">OFFICIAL 2027 VOUCHER</p>
+          <p class="coupon-body">
+            Valid for <strong>unlimited hugs, forehead kisses, late-night snacks,</strong>
+            and me annoying you all through 2027!
+          </p>
+          <p class="coupon-issued">Issued to: <strong id="couponName">Ritika Vashistha</strong></p>
+        </div>
+
+        <div class="final-actions">
+          <button type="button" id="loveHeartBtn" class="btn-primary">Click on me 💗</button>
+          <button type="button" id="hugBtn" class="btn-primary">Send a Virtual Hug 🤗 (<span id="hugCount">0</span>)</button>
+          <button type="button" id="copyLinkBtn" class="btn-mint">Copy Shareable Link 🔗</button>
+          <button type="button" id="replayBtn" class="btn-secondary">Replay Card ↺</button>
+        </div>
+
+        <p id="shareFeedback" class="feedback-text" aria-live="polite"></p>
+      </section>
+
+      <footer>Made with ♡, especially for you</footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
